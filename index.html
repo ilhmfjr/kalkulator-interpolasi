@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Interpolasi Numerik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">∫</span>
+      <div class="brand-text">
+        <h1>Kalkulator Interpolasi</h1>
+        <span class="brand-sub">Lanjar &middot; Kuadratik &middot; Kubik</span>
+      </div>
+    </div>
+    <button id="resetBtn" class="icon-btn" title="Reset semua input" aria-label="Reset">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="1 4 1 10 7 10"></polyline>
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2 class="card-title">Pilih Metode Interpolasi</h2>
+    <div class="segmented" id="methodSelect" role="tablist">
+      <button class="seg-btn active" data-method="linear" role="tab" aria-selected="true">Lanjar</button>
+      <button class="seg-btn" data-method="quadratic" role="tab" aria-selected="false">Kuadratik</button>
+      <button class="seg-btn" data-method="cubic" role="tab" aria-selected="false">Kubik</button>
+    </div>
+    <p class="hint" id="methodHint">Minimal 2 titik data diperlukan untuk metode ini.</p>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2 class="card-title">Data Titik (x, y)</h2>
+      <button id="addPointBtn" class="ghost-btn" title="Tambah titik data">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Tambah titik
+      </button>
+    </div>
+    <div id="pointsContainer" class="points-container"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Nilai x yang Dicari (xQuery)</h2>
+    <div class="field with-icon">
+      <input type="number" step="any" id="xQuery" placeholder=" " />
+      <label for="xQuery">xQuery</label>
+      <svg class="field-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+  </section>
+
+  <button id="calcBtn" class="calc-btn">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
+    Hitung
+  </button>
+
+  <p id="errorBox" class="error-box" hidden></p>
+
+  <section id="resultSection" class="results" hidden>
+
+    <section class="card result-hero">
+      <span class="result-label" id="resultLabel">P(xQuery)</span>
+      <span class="result-value" id="resultValue">0</span>
+      <span class="result-eq" id="resultEq"></span>
+    </section>
+
+    <section class="card" id="ddCard" hidden>
+      <h2 class="card-title">Tabel Beda Terbagi (Divided Difference)</h2>
+      <div class="table-scroll">
+        <table class="dd-table" id="ddTable"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Langkah Perhitungan</h2>
+      <ol class="steps" id="stepsList"></ol>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Grafik Kurva Interpolasi</h2>
+      <div class="chart-holder">
+        <canvas id="chart" height="320"></canvas>
+      </div>
+    </section>
+
+  </section>
+
+</main>
+
+<footer class="foot">
+  Kalkulator Metode Numerik &mdash; Interpolasi Lanjar, Kuadratik &amp; Kubik (Newton Divided Difference)
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
